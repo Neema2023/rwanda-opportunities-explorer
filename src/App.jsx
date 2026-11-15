@@ -176,84 +176,83 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-50">
 
-      {/* NAVIGATION */}
-      <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+     {/* NAVIGATION */}
+<nav className="sticky top-0 z-40 border-b border-slate-200 bg-slate-100 shadow-sm">
+  <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
 
-          <button
-            onClick={() => setActivePage("home")}
-            className="flex items-center gap-3"
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-2xl">
-              🇷🇼
-            </span>
+    <button
+      onClick={() => setActivePage("home")}
+      className="flex items-center gap-3"
+    >
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-2xl">
+        🇷🇼
+      </span>
 
-            <span className="text-left">
-              <span className="block text-lg font-extrabold text-slate-900">
-                Rwanda<span className="text-indigo-600">Connect</span>
-              </span>
+      <span className="text-left">
+        <span className="block text-lg font-extrabold text-slate-900">
+          Rwanda<span className="text-indigo-600">Connect</span>
+        </span>
 
-              <span className="block text-xs text-slate-500">
-                Opportunities Explorer
-              </span>
-            </span>
-          </button>
+        <span className="block text-xs text-slate-500">
+          Opportunities Explorer
+        </span>
+      </span>
+    </button>
 
-          {/* DESKTOP MENU */}
-          <div className="hidden items-center gap-7 md:flex">
-            {[
-              { id: "home", label: "Home" },
-              { id: "explore", label: "Explore Opportunities" },
-              { id: "create", label: "Create Opportunity" },
-            ].map((menu) => (
-              <button
-                key={menu.id}
-                onClick={() => setActivePage(menu.id)}
-                className={`border-b-2 py-2 text-sm font-semibold transition ${
-                  activePage === menu.id
-                    ? "border-indigo-600 text-indigo-600"
-                    : "border-transparent text-slate-600 hover:text-indigo-600"
-                }`}
-              >
-                {menu.label}
-              </button>
-            ))}
-          </div>
+    {/* DESKTOP MENU */}
+    <div className="hidden items-center gap-3 md:flex">
+      {[
+        { id: "home", label: "Home" },
+        { id: "explore", label: "Explore Opportunities" },
+        { id: "create", label: "Create Opportunity" },
+      ].map((menu) => (
+        <button
+          key={menu.id}
+          onClick={() => setActivePage(menu.id)}
+          className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+            activePage === menu.id
+              ? "bg-white text-indigo-600 shadow-sm"
+              : "text-slate-600 hover:bg-white hover:text-indigo-600"
+          }`}
+        >
+          {menu.label}
+        </button>
+      ))}
+    </div>
 
-          {/* SAVED COUNT */}
-          <button
-            onClick={() => {
-              setSavedOnly(true);
-              setActivePage("explore");
-            }}
-            className="rounded-full bg-indigo-50 px-3 py-2 text-sm font-bold text-indigo-700"
-          >
-            ♥ {savedCount} Saved
-          </button>
-        </div>
+    {/* SAVED COUNT */}
+    <button
+      onClick={() => {
+        setSavedOnly(true);
+        setActivePage("explore");
+      }}
+      className="rounded-full bg-white px-3 py-2 text-sm font-bold text-indigo-700 shadow-sm"
+    >
+      ♥ {savedCount} Saved
+    </button>
+  </div>
 
-        {/* MOBILE MENU */}
-        <div className="flex gap-2 overflow-x-auto border-t border-slate-100 px-4 py-3 md:hidden">
-          {[
-            { id: "home", label: "Home" },
-            { id: "explore", label: "Explore" },
-            { id: "create", label: "+ Create" },
-          ].map((menu) => (
-            <button
-              key={menu.id}
-              onClick={() => setActivePage(menu.id)}
-              className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${
-                activePage === menu.id
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-600"
-              }`}
-            >
-              {menu.label}
-            </button>
-          ))}
-        </div>
-      </nav>
-
+  {/* MOBILE MENU */}
+  <div className="flex gap-2 overflow-x-auto border-t border-slate-200 px-4 py-3 md:hidden">
+    {[
+      { id: "home", label: "Home" },
+      { id: "explore", label: "Explore" },
+      { id: "create", label: "+ Create" },
+    ].map((menu) => (
+      <button
+        key={menu.id}
+        onClick={() => setActivePage(menu.id)}
+        className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${
+          activePage === menu.id
+            ? "bg-white text-indigo-600 shadow-sm"
+            : "bg-slate-200 text-slate-600"
+        }`}
+      >
+        {menu.label}
+      </button>
+    ))}
+  </div>
+</nav>
       {/* HOME PAGE */}
       {activePage === "home" && (
         <main>
@@ -445,32 +444,7 @@ function App() {
           </div>
 
           {/* DEMO STATES */}
-          <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
-            <span className="text-sm font-semibold text-slate-700">
-              Demo states:
-            </span>
-
-            <Button
-              variant="secondary"
-              onClick={() => setDemoStatus("ready")}
-            >
-              Ready
-            </Button>
-
-            <Button
-              variant="secondary"
-              onClick={() => setDemoStatus("loading")}
-            >
-              Loading
-            </Button>
-
-            <Button
-              variant="secondary"
-              onClick={() => setDemoStatus("error")}
-            >
-              Error
-            </Button>
-          </div>
+          
 
           {/* LOADING AND ERROR */}
           {demoStatus === "loading" ? (
