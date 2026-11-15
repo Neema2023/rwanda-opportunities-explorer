@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import seedOpportunities from "./data/seedOpportunities";
 import OpportunityList from "./components/OpportunityList";
 import OpportunityForm from "./components/OpportunityForm";
@@ -7,15 +7,49 @@ import Button from "./components/Button";
 
 function App() {
   const [activePage, setActivePage] = useState("home");
-  const [opportunities, setOpportunities] = useState(seedOpportunities);
+
+  // Load opportunities from localStorage
+  const [opportunities, setOpportunities] = useState(() => {
+    try {
+      const stored = localStorage.getItem("opportunities");
+      return stored ? JSON.parse(stored) : seedOpportunities;
+    } catch {
+      return seedOpportunities;
+    }
+  });
+
+  // Load saved opportunities from localStorage
+  const [savedIds, setSavedIds] = useState(() => {
+    try {
+      const stored = localStorage.getItem("savedIds");
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All categories");
   const [sortBy, setSortBy] = useState("date");
   const [availableOnly, setAvailableOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
-  const [savedIds, setSavedIds] = useState([]);
   const [demoStatus, setDemoStatus] = useState("ready");
+
+  // Automatically save opportunities
+  useEffect(() => {
+    localStorage.setItem(
+      "opportunities",
+      JSON.stringify(opportunities)
+    );
+  }, [opportunities]);
+
+  // Automatically save saved opportunities
+  useEffect(() => {
+    localStorage.setItem(
+      "savedIds",
+      JSON.stringify(savedIds)
+    );
+  }, [savedIds]);
 
   // Save and unsave opportunities
   function handleToggleSave(id) {
@@ -142,12 +176,10 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-50">
 
-      {/* ================= NAVIGATION ================= */}
-
+      {/* NAVIGATION */}
       <nav className="sticky top-0 z-40 border-b border-slate-200 bg-white shadow-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
 
-          {/* LOGO */}
           <button
             onClick={() => setActivePage("home")}
             className="flex items-center gap-3"
@@ -222,8 +254,7 @@ function App() {
         </div>
       </nav>
 
-      {/* ================= HOME PAGE ================= */}
-
+      {/* HOME PAGE */}
       {activePage === "home" && (
         <main>
 
@@ -389,8 +420,7 @@ function App() {
         </main>
       )}
 
-      {/* ================= EXPLORE PAGE ================= */}
-
+      {/* EXPLORE PAGE */}
       {activePage === "explore" && (
         <main className="mx-auto min-h-screen max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 
@@ -576,8 +606,7 @@ function App() {
         </main>
       )}
 
-      {/* ================= CREATE PAGE ================= */}
-
+      {/* CREATE PAGE */}
       {activePage === "create" && (
         <main className="min-h-screen bg-slate-50 px-4 py-10">
 
@@ -612,8 +641,7 @@ function App() {
         </main>
       )}
 
-      {/* ================= FOOTER ================= */}
-
+      {/* FOOTER */}
       <footer className="border-t border-slate-800 bg-slate-950 px-4 py-8 text-center text-white">
         <h2 className="text-lg font-extrabold">
           Rwanda<span className="text-indigo-400">Connect</span>
